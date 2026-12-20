@@ -116,7 +116,7 @@ class Application:
                 print(f"Processing job: {job["jobId"]}")
                 response = await self._client.post(Routes.approve(self._server, job["jobId"]), headers=self._request_headers())
                 response.raise_for_status()
-                return response.json()["success"] == "true"
+                return response.json()["success"]
             except (HTTPError, ValueError) as error:
                 print(f"Error approving job {job["jobId"]}\n{type(error).__name__} - {error}")
                 return False
